@@ -1,0 +1,15 @@
+[package]
+name = "um-bench"
+description = "Scenario benchmarks for unifiedmemory: emits schema-versioned JSON for compare/regression tracking"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+unifiedmemory.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

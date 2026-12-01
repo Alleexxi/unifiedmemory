@@ -1,0 +1,30 @@
+[package]
+name = "um-os"
+description = "OS layer of unifiedmemory: guest address-space reservation, process-wide barriers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+] }
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "os"
+harness = false
+
+[lints]
+workspace = true

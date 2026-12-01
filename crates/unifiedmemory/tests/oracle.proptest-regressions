@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ed307b39565b8666283bb5b09a1e3ddfe9651399b0ec58e748182f6151a098d3 # shrinks to ops = [GpuRead { addr: 487424, len: 12288 }, CpuWrite { addr: 424441, len: 62984, seed: 0 }]

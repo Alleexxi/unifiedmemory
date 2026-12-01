@@ -1,0 +1,23 @@
+[package]
+name = "um-core"
+description = "OS-independent core of unifiedmemory: atomic page bitmaps, page runs, shared-memory copies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[target.'cfg(loom)'.dependencies]
+loom.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "core"
+harness = false
+
+[lints]
+workspace = true

@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+
+[workspace.dependencies]
+um-core = { path = "crates/um-core" }
+um-os = { path = "crates/um-os" }
+um-device = { path = "crates/um-device" }
+unifiedmemory = { path = "crates/unifiedmemory" }
+parking_lot = "0.12"
+libc = "0.2"
+windows-sys = "0.59"
+proptest = "1"
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support", "plotters"] }
+loom = "0.7"
+serde_json = "1"
+rand = { version = "0.8", features = ["small_rng"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)"] }
+
+[profile.release]
+debug = "line-tables-only"   # symbols for flamegraphs / samply
+
+[profile.bench]
+debug = "line-tables-only"
+
+[profile.profiling]
+inherits = "release"
+debug = true
