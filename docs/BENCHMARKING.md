@@ -84,7 +84,11 @@ re-prints the table.
 
 Record notable results here (newest first) so later iterations know what was tried.
 
-* **M1 baseline (2026-12-01, 9950X3D, Win11).**
+* **Noise (2026-12-01).** With 3 runs, `stream_vb` metrics spread 18–40 % on the dev box, and
+  quick runs differ systematically from full runs. Compare like with like (`compare` warns on
+  config mismatch); use `--runs 5` for decisions; the mock GPU thread spins and competes for
+  cores, so close other heavy processes.
+* **M1 baseline (2026-12-01, 9950X3D, Win11)** saved as `bench-results/baseline-m1.json`.
   * Isolated drain of a dirty window (`handoff/acquire_read_dirty`) costs 5–11 GB/s: 21–47 µs
     per 256 KiB, 0.4–0.7 ms per 4 MiB. It is bound by the guest→staging snapshot copy and is
     the dominant GPU-thread cost.

@@ -1,0 +1,2330 @@
+{
+  "config": {
+    "barrier": "WindowsFlushProcessWriteBuffers",
+    "build": "release",
+    "copy_method": "RepMovsb",
+    "guest_bytes": 12884901888,
+    "mark_mode": "Barrier",
+    "quick": false,
+    "runs": 3,
+    "upload_gap_pages": 1
+  },
+  "created_unix": 1796154990,
+  "git": {
+    "commit": "3d9a5f1",
+    "dirty": false
+  },
+  "host": {
+    "arch": "x86_64",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "os": "windows",
+    "threads": 32
+  },
+  "scenarios": [
+    {
+      "name": "stream_vb",
+      "params": {
+        "frames": 600,
+        "store_bytes": 64,
+        "vb_bytes": 4194304
+      },
+      "summary": {
+        "cpu_write_max_us": {
+          "better": "info",
+          "max": 2040.6,
+          "median": 1873.3,
+          "min": 1443.6,
+          "samples": [
+            1443.6,
+            1873.3,
+            2040.6
+          ],
+          "spread_pct": 31.868894464314312,
+          "unit": "us"
+        },
+        "cpu_write_mean_us": {
+          "better": "lower",
+          "max": 567.545,
+          "median": 543.872,
+          "min": 453.9513333333333,
+          "samples": [
+            453.9513333333333,
+            543.872,
+            567.545
+          ],
+          "spread_pct": 20.88610310269083,
+          "unit": "us"
+        },
+        "cpu_write_p50_us": {
+          "better": "lower",
+          "max": 482.0,
+          "median": 463.9,
+          "min": 396.0,
+          "samples": [
+            396.0,
+            463.9,
+            482.0
+          ],
+          "spread_pct": 18.538478120284545,
+          "unit": "us"
+        },
+        "cpu_write_p99_us": {
+          "better": "lower",
+          "max": 1589.9,
+          "median": 1468.9,
+          "min": 1272.7,
+          "samples": [
+            1272.7,
+            1468.9,
+            1589.9
+          ],
+          "spread_pct": 21.594390360133435,
+          "unit": "us"
+        },
+        "fps": {
+          "better": "higher",
+          "max": 1027.1557731375826,
+          "median": 840.9970356256156,
+          "min": 818.2525970314614,
+          "samples": [
+            1027.1557731375826,
+            840.9970356256156,
+            818.2525970314614
+          ],
+          "spread_pct": 24.839942027942904,
+          "unit": "frames/s"
+        },
+        "frame_max_us": {
+          "better": "info",
+          "max": 4568.9,
+          "median": 3369.1,
+          "min": 2733.5,
+          "samples": [
+            2733.5,
+            4568.9,
+            3369.1
+          ],
+          "spread_pct": 54.47745688759609,
+          "unit": "us"
+        },
+        "frame_mean_us": {
+          "better": "lower",
+          "max": 1221.542,
+          "median": 1188.5381666666667,
+          "min": 973.1106666666666,
+          "samples": [
+            973.1106666666666,
+            1188.5381666666667,
+            1221.542
+          ],
+          "spread_pct": 20.902259624533162,
+          "unit": "us"
+        },
+        "frame_p50_us": {
+          "better": "lower",
+          "max": 1078.6,
+          "median": 1031.1,
+          "min": 890.2,
+          "samples": [
+            890.2,
+            1031.1,
+            1078.6
+          ],
+          "spread_pct": 18.271748617980784,
+          "unit": "us"
+        },
+        "frame_p99_us": {
+          "better": "lower",
+          "max": 3134.4,
+          "median": 2739.6,
+          "min": 2140.8,
+          "samples": [
+            2140.8,
+            3134.4,
+            2739.6
+          ],
+          "spread_pct": 36.26806833114323,
+          "unit": "us"
+        },
+        "gpu.batches_per_frame": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 0.9983333333333333,
+          "samples": [
+            1.0,
+            1.0,
+            0.9983333333333333
+          ],
+          "spread_pct": 0.16666666666667052,
+          "unit": "/frame"
+        },
+        "gpu.busy_us_per_frame": {
+          "better": "info",
+          "max": 934.6005000000001,
+          "median": 921.031,
+          "min": 756.4686666666666,
+          "samples": [
+            756.4686666666666,
+            921.031,
+            934.6005000000001
+          ],
+          "spread_pct": 19.340481844078376,
+          "unit": "us/frame"
+        },
+        "handoff_max_us": {
+          "better": "info",
+          "max": 3044.4,
+          "median": 2078.0,
+          "min": 1508.9,
+          "samples": [
+            1508.9,
+            3044.4,
+            2078.0
+          ],
+          "spread_pct": 73.89316650625601,
+          "unit": "us"
+        },
+        "handoff_mean_us": {
+          "better": "lower",
+          "max": 625.1296666666666,
+          "median": 614.2596666666666,
+          "min": 494.0165,
+          "samples": [
+            494.0165,
+            614.2596666666666,
+            625.1296666666666
+          ],
+          "spread_pct": 21.344908966294916,
+          "unit": "us"
+        },
+        "handoff_p50_us": {
+          "better": "lower",
+          "max": 532.2,
+          "median": 497.5,
+          "min": 427.7,
+          "samples": [
+            427.7,
+            497.5,
+            532.2
+          ],
+          "spread_pct": 21.00502512562815,
+          "unit": "us"
+        },
+        "handoff_p99_us": {
+          "better": "lower",
+          "max": 1888.8,
+          "median": 1718.9,
+          "min": 1239.5,
+          "samples": [
+            1239.5,
+            1888.8,
+            1718.9
+          ],
+          "spread_pct": 37.7741578916749,
+          "unit": "us"
+        },
+        "lib.barrier": {
+          "better": "info",
+          "max": 5.413333333333333,
+          "median": 5.350666666666667,
+          "min": 5.208666666666667,
+          "samples": [
+            5.208666666666667,
+            5.413333333333333,
+            5.350666666666667
+          ],
+          "spread_pct": 3.8250685272863127,
+          "unit": "us/frame"
+        },
+        "lib.barriers": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.cpu_wait_readback": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_resolver": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_unsubmitted": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.download": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.drain": {
+          "better": "info",
+          "max": 619.1696666666667,
+          "median": 608.4078333333334,
+          "min": 488.96316666666667,
+          "samples": [
+            488.96316666666667,
+            608.4078333333334,
+            619.1696666666667
+          ],
+          "spread_pct": 21.40118730665039,
+          "unit": "us/frame"
+        },
+        "lib.drains": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.eager_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.gpu_write_acquires": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_readbacks": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_discarded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_uploaded": {
+          "better": "info",
+          "max": 1024.0,
+          "median": 1024.0,
+          "min": 1024.0,
+          "samples": [
+            1024.0,
+            1024.0,
+            1024.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_flushes": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_wait": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.stale_readback_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.submits": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.upload": {
+          "better": "info",
+          "max": 4096.0,
+          "median": 4096.0,
+          "min": 4096.0,
+          "samples": [
+            4096.0,
+            4096.0,
+            4096.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.upload_regions": {
+          "better": "info",
+          "max": 4.0,
+          "median": 4.0,
+          "min": 4.0,
+          "samples": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "ns_per_64B_store_and_mark": {
+          "better": "lower",
+          "max": 8.660049438476562,
+          "median": 8.298828125,
+          "min": 6.926747639973958,
+          "samples": [
+            6.926747639973958,
+            8.298828125,
+            8.660049438476562
+          ],
+          "spread_pct": 20.886103102690832,
+          "unit": "ns"
+        },
+        "wait_gpu_max_us": {
+          "better": "info",
+          "max": 1485.6,
+          "median": 1434.8,
+          "min": 1370.8,
+          "samples": [
+            1370.8,
+            1434.8,
+            1485.6
+          ],
+          "spread_pct": 8.001115137998324,
+          "unit": "us"
+        },
+        "wait_gpu_mean_us": {
+          "better": "lower",
+          "max": 30.4065,
+          "median": 28.86733333333333,
+          "min": 25.142833333333332,
+          "samples": [
+            25.142833333333332,
+            30.4065,
+            28.86733333333333
+          ],
+          "spread_pct": 18.233989977136797,
+          "unit": "us"
+        },
+        "wait_gpu_p50_us": {
+          "better": "lower",
+          "max": 0.3,
+          "median": 0.3,
+          "min": 0.2,
+          "samples": [
+            0.2,
+            0.3,
+            0.3
+          ],
+          "spread_pct": 33.33333333333333,
+          "unit": "us"
+        },
+        "wait_gpu_p99_us": {
+          "better": "lower",
+          "max": 740.5,
+          "median": 620.0,
+          "min": 488.4,
+          "samples": [
+            488.4,
+            620.0,
+            740.5
+          ],
+          "spread_pct": 40.66129032258065,
+          "unit": "us"
+        }
+      }
+    },
+    {
+      "name": "sparse_random",
+      "params": {
+        "seconds": 3.0,
+        "window_bytes": 262144,
+        "windows": 16,
+        "working_set": 1073741824,
+        "writers": 8
+      },
+      "summary": {
+        "cpu_marks_per_sec": {
+          "better": "higher",
+          "max": 170.27392645039598,
+          "median": 170.17097987508424,
+          "min": 169.84872007191362,
+          "samples": [
+            169.84872007191362,
+            170.17097987508424,
+            170.27392645039598
+          ],
+          "spread_pct": 0.24987008877452827,
+          "unit": "M/s"
+        },
+        "frames": {
+          "better": "info",
+          "max": 429.0,
+          "median": 421.0,
+          "min": 420.0,
+          "samples": [
+            421.0,
+            420.0,
+            429.0
+          ],
+          "spread_pct": 2.137767220902613,
+          "unit": "count"
+        },
+        "gpu.batches_per_frame": {
+          "better": "info",
+          "max": 0.9953379953379954,
+          "median": 0.995249406175772,
+          "min": 0.9952380952380953,
+          "samples": [
+            0.995249406175772,
+            0.9952380952380953,
+            0.9953379953379954
+          ],
+          "spread_pct": 0.010037695001898486,
+          "unit": "/frame"
+        },
+        "gpu.busy_us_per_frame": {
+          "better": "info",
+          "max": 7129.97380952381,
+          "median": 7123.589073634204,
+          "min": 6970.721445221445,
+          "samples": [
+            7123.589073634204,
+            7129.97380952381,
+            6970.721445221445
+          ],
+          "spread_pct": 2.235563599419136,
+          "unit": "us/frame"
+        },
+        "handoff_max_us": {
+          "better": "info",
+          "max": 20173.6,
+          "median": 11846.2,
+          "min": 9729.3,
+          "samples": [
+            11846.2,
+            9729.3,
+            20173.6
+          ],
+          "spread_pct": 88.16582532795326,
+          "unit": "us"
+        },
+        "handoff_mean_us": {
+          "better": "lower",
+          "max": 5960.437762237762,
+          "median": 5916.146318289787,
+          "min": 5712.342142857143,
+          "samples": [
+            5916.146318289787,
+            5712.342142857143,
+            5960.437762237762
+          ],
+          "spread_pct": 4.193534203399114,
+          "unit": "us"
+        },
+        "handoff_p50_us": {
+          "better": "lower",
+          "max": 5797.7,
+          "median": 5784.5,
+          "min": 5617.7,
+          "samples": [
+            5797.7,
+            5617.7,
+            5784.5
+          ],
+          "spread_pct": 3.111764197424151,
+          "unit": "us"
+        },
+        "handoff_p99_us": {
+          "better": "lower",
+          "max": 11432.2,
+          "median": 9728.8,
+          "min": 8886.2,
+          "samples": [
+            9728.8,
+            8886.2,
+            11432.2
+          ],
+          "spread_pct": 26.169722884631202,
+          "unit": "us"
+        },
+        "lib.barrier": {
+          "better": "info",
+          "max": 337.5477855477855,
+          "median": 334.3479809976247,
+          "min": 330.22452380952376,
+          "samples": [
+            334.3479809976247,
+            330.22452380952376,
+            337.5477855477855
+          ],
+          "spread_pct": 2.1903113386270983,
+          "unit": "us/frame"
+        },
+        "lib.barriers": {
+          "better": "info",
+          "max": 15.974358974358974,
+          "median": 15.971496437054633,
+          "min": 15.969047619047618,
+          "samples": [
+            15.971496437054633,
+            15.969047619047618,
+            15.974358974358974
+          ],
+          "spread_pct": 0.03325521395123367,
+          "unit": "/frame"
+        },
+        "lib.cpu_wait_readback": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_resolver": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_unsubmitted": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.download": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.drain": {
+          "better": "info",
+          "max": 5916.258275058275,
+          "median": 5872.572921615202,
+          "min": 5674.522857142857,
+          "samples": [
+            5872.572921615202,
+            5674.522857142857,
+            5916.258275058275
+          ],
+          "spread_pct": 4.116345955035511,
+          "unit": "us/frame"
+        },
+        "lib.drains": {
+          "better": "info",
+          "max": 15.974358974358974,
+          "median": 15.971496437054633,
+          "min": 15.969047619047618,
+          "samples": [
+            15.971496437054633,
+            15.969047619047618,
+            15.974358974358974
+          ],
+          "spread_pct": 0.03325521395123367,
+          "unit": "/frame"
+        },
+        "lib.eager_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.gpu_write_acquires": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_readbacks": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_discarded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_uploaded": {
+          "better": "info",
+          "max": 1018.7622377622378,
+          "median": 1018.4275534441805,
+          "min": 1017.8666666666667,
+          "samples": [
+            1018.4275534441805,
+            1017.8666666666667,
+            1018.7622377622378
+          ],
+          "spread_pct": 0.08793665219900901,
+          "unit": "/frame"
+        },
+        "lib.staging_flushes": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_wait": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.stale_readback_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.submits": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.upload": {
+          "better": "info",
+          "max": 4079.1981351981353,
+          "median": 4078.4418052256533,
+          "min": 4075.1428571428573,
+          "samples": [
+            4078.4418052256533,
+            4075.1428571428573,
+            4079.1981351981353
+          ],
+          "spread_pct": 0.09943204412239058,
+          "unit": "KiB/frame"
+        },
+        "lib.upload_regions": {
+          "better": "info",
+          "max": 16.62857142857143,
+          "median": 16.605700712589073,
+          "min": 16.53146853146853,
+          "samples": [
+            16.605700712589073,
+            16.62857142857143,
+            16.53146853146853
+          ],
+          "spread_pct": 0.5847563965143884,
+          "unit": "/frame"
+        }
+      }
+    },
+    {
+      "name": "rt_readback/lazy",
+      "params": {
+        "frames": 500,
+        "policy": "lazy",
+        "read_bytes": 65536,
+        "rt_bytes": 8388608
+      },
+      "summary": {
+        "cpu_readback_max_us": {
+          "better": "info",
+          "max": 1801.7,
+          "median": 1331.5,
+          "min": 1245.7,
+          "samples": [
+            1331.5,
+            1801.7,
+            1245.7
+          ],
+          "spread_pct": 41.75741644761547,
+          "unit": "us"
+        },
+        "cpu_readback_mean_us": {
+          "better": "lower",
+          "max": 508.9036,
+          "median": 474.226,
+          "min": 455.7236,
+          "samples": [
+            508.9036,
+            455.7236,
+            474.226
+          ],
+          "spread_pct": 11.214062493410317,
+          "unit": "us"
+        },
+        "cpu_readback_p50_us": {
+          "better": "lower",
+          "max": 459.2,
+          "median": 431.2,
+          "min": 425.6,
+          "samples": [
+            459.2,
+            425.6,
+            431.2
+          ],
+          "spread_pct": 7.792207792207785,
+          "unit": "us"
+        },
+        "cpu_readback_p99_us": {
+          "better": "lower",
+          "max": 1213.2,
+          "median": 992.9,
+          "min": 958.5,
+          "samples": [
+            1213.2,
+            992.9,
+            958.5
+          ],
+          "spread_pct": 25.65213012387955,
+          "unit": "us"
+        },
+        "fps": {
+          "better": "higher",
+          "max": 2109.9574801368603,
+          "median": 2035.9541356539953,
+          "min": 1896.519090930125,
+          "samples": [
+            1896.519090930125,
+            2109.9574801368603,
+            2035.9541356539953
+          ],
+          "spread_pct": 10.483457631435003,
+          "unit": "frames/s"
+        },
+        "frame_max_us": {
+          "better": "info",
+          "max": 1816.0,
+          "median": 1376.8,
+          "min": 1262.9,
+          "samples": [
+            1376.8,
+            1816.0,
+            1262.9
+          ],
+          "spread_pct": 40.172864613596744,
+          "unit": "us"
+        },
+        "frame_mean_us": {
+          "better": "lower",
+          "max": 526.9712,
+          "median": 490.8892,
+          "min": 473.6902,
+          "samples": [
+            526.9712,
+            473.6902,
+            490.8892
+          ],
+          "spread_pct": 10.853976824097973,
+          "unit": "us"
+        },
+        "frame_p50_us": {
+          "better": "lower",
+          "max": 477.0,
+          "median": 448.0,
+          "min": 441.0,
+          "samples": [
+            477.0,
+            441.0,
+            448.0
+          ],
+          "spread_pct": 8.035714285714286,
+          "unit": "us"
+        },
+        "frame_p99_us": {
+          "better": "lower",
+          "max": 1237.9,
+          "median": 1022.1,
+          "min": 973.0,
+          "samples": [
+            1237.9,
+            1022.1,
+            973.0
+          ],
+          "spread_pct": 25.91722923393015,
+          "unit": "us"
+        },
+        "gpu.batches_per_frame": {
+          "better": "info",
+          "max": 2.0,
+          "median": 2.0,
+          "min": 2.0,
+          "samples": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "gpu.busy_us_per_frame": {
+          "better": "info",
+          "max": 476.6932,
+          "median": 443.8316,
+          "min": 425.30859999999996,
+          "samples": [
+            476.6932,
+            425.30859999999996,
+            443.8316
+          ],
+          "spread_pct": 11.577499213665732,
+          "unit": "us/frame"
+        },
+        "lib.barrier": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.barriers": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.cpu_wait_readback": {
+          "better": "lower",
+          "max": 499.14979999999997,
+          "median": 464.8184,
+          "min": 447.42940000000004,
+          "samples": [
+            499.14979999999997,
+            447.42940000000004,
+            464.8184
+          ],
+          "spread_pct": 11.127012183682902,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_resolver": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_unsubmitted": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.download": {
+          "better": "info",
+          "max": 64.0,
+          "median": 64.0,
+          "min": 64.0,
+          "samples": [
+            64.0,
+            64.0,
+            64.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.drain": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.drains": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.eager_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.gpu_write_acquires": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_pages": {
+          "better": "info",
+          "max": 16.0,
+          "median": 16.0,
+          "min": 16.0,
+          "samples": [
+            16.0,
+            16.0,
+            16.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_readbacks": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_discarded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_uploaded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_flushes": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_wait": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.stale_readback_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.submits": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.upload": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.upload_regions": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "wait_gpu_max_us": {
+          "better": "info",
+          "max": 2.2,
+          "median": 1.8,
+          "min": 1.7,
+          "samples": [
+            2.2,
+            1.8,
+            1.7
+          ],
+          "spread_pct": 27.77777777777779,
+          "unit": "us"
+        },
+        "wait_gpu_mean_us": {
+          "better": "lower",
+          "max": 0.2676,
+          "median": 0.24380000000000002,
+          "min": 0.2134,
+          "samples": [
+            0.2676,
+            0.2134,
+            0.24380000000000002
+          ],
+          "spread_pct": 22.231337161607872,
+          "unit": "us"
+        },
+        "wait_gpu_p50_us": {
+          "better": "lower",
+          "max": 0.2,
+          "median": 0.1,
+          "min": 0.1,
+          "samples": [
+            0.2,
+            0.1,
+            0.1
+          ],
+          "spread_pct": 100.0,
+          "unit": "us"
+        },
+        "wait_gpu_p99_us": {
+          "better": "lower",
+          "max": 1.2,
+          "median": 1.2,
+          "min": 1.2,
+          "samples": [
+            1.2,
+            1.2,
+            1.2
+          ],
+          "spread_pct": 0.0,
+          "unit": "us"
+        }
+      }
+    },
+    {
+      "name": "rt_readback/eager",
+      "params": {
+        "frames": 500,
+        "policy": "eager",
+        "read_bytes": 65536,
+        "rt_bytes": 8388608
+      },
+      "summary": {
+        "cpu_readback_max_us": {
+          "better": "info",
+          "max": 4419.0,
+          "median": 3833.1,
+          "min": 3384.0,
+          "samples": [
+            4419.0,
+            3833.1,
+            3384.0
+          ],
+          "spread_pct": 27.00164357830477,
+          "unit": "us"
+        },
+        "cpu_readback_mean_us": {
+          "better": "lower",
+          "max": 68.33439999999999,
+          "median": 58.4566,
+          "min": 58.265,
+          "samples": [
+            58.265,
+            68.33439999999999,
+            58.4566
+          ],
+          "spread_pct": 17.22542877964163,
+          "unit": "us"
+        },
+        "cpu_readback_p50_us": {
+          "better": "lower",
+          "max": 5.1,
+          "median": 4.2,
+          "min": 2.9,
+          "samples": [
+            5.1,
+            4.2,
+            2.9
+          ],
+          "spread_pct": 52.38095238095237,
+          "unit": "us"
+        },
+        "cpu_readback_p99_us": {
+          "better": "lower",
+          "max": 2728.2,
+          "median": 2412.9,
+          "min": 2243.9,
+          "samples": [
+            2728.2,
+            2412.9,
+            2243.9
+          ],
+          "spread_pct": 20.0712835177587,
+          "unit": "us"
+        },
+        "fps": {
+          "better": "higher",
+          "max": 530.4238383505771,
+          "median": 485.5603103779194,
+          "min": 461.95282611652146,
+          "samples": [
+            461.95282611652146,
+            485.5603103779194,
+            530.4238383505771
+          ],
+          "spread_pct": 14.101443378014874,
+          "unit": "frames/s"
+        },
+        "frame_max_us": {
+          "better": "info",
+          "max": 5325.9,
+          "median": 4842.8,
+          "min": 4431.8,
+          "samples": [
+            4431.8,
+            4842.8,
+            5325.9
+          ],
+          "spread_pct": 18.46245973403815,
+          "unit": "us"
+        },
+        "frame_mean_us": {
+          "better": "lower",
+          "max": 2163.9474,
+          "median": 2058.8788,
+          "min": 1884.9014,
+          "samples": [
+            2163.9474,
+            2058.8788,
+            1884.9014
+          ],
+          "spread_pct": 13.55329900915003,
+          "unit": "us"
+        },
+        "frame_p50_us": {
+          "better": "lower",
+          "max": 2097.6,
+          "median": 2013.8,
+          "min": 1776.1,
+          "samples": [
+            2097.6,
+            2013.8,
+            1776.1
+          ],
+          "spread_pct": 15.964842586155529,
+          "unit": "us"
+        },
+        "frame_p99_us": {
+          "better": "lower",
+          "max": 4112.0,
+          "median": 4048.7,
+          "min": 3764.3,
+          "samples": [
+            4048.7,
+            3764.3,
+            4112.0
+          ],
+          "spread_pct": 8.58794180848173,
+          "unit": "us"
+        },
+        "gpu.batches_per_frame": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "gpu.busy_us_per_frame": {
+          "better": "info",
+          "max": 1895.335,
+          "median": 1824.3532,
+          "min": 1712.0574,
+          "samples": [
+            1895.335,
+            1824.3532,
+            1712.0574
+          ],
+          "spread_pct": 10.046168691457341,
+          "unit": "us/frame"
+        },
+        "lib.barrier": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.barriers": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.cpu_wait_readback": {
+          "better": "lower",
+          "max": 62.868199999999995,
+          "median": 54.0376,
+          "min": 51.7898,
+          "samples": [
+            51.7898,
+            62.868199999999995,
+            54.0376
+          ],
+          "spread_pct": 20.50128058981153,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_resolver": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_unsubmitted": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.download": {
+          "better": "info",
+          "max": 8192.0,
+          "median": 8192.0,
+          "min": 8192.0,
+          "samples": [
+            8192.0,
+            8192.0,
+            8192.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.drain": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.drains": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.eager_pages": {
+          "better": "info",
+          "max": 2048.0,
+          "median": 2048.0,
+          "min": 2048.0,
+          "samples": [
+            2048.0,
+            2048.0,
+            2048.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.gpu_write_acquires": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_readbacks": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_discarded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_uploaded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_flushes": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_wait": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.stale_readback_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.submits": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.upload": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.upload_regions": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "wait_gpu_max_us": {
+          "better": "info",
+          "max": 5217.9,
+          "median": 4800.1,
+          "min": 4383.2,
+          "samples": [
+            4383.2,
+            4800.1,
+            5217.9
+          ],
+          "spread_pct": 17.389221057894623,
+          "unit": "us"
+        },
+        "wait_gpu_mean_us": {
+          "better": "lower",
+          "max": 2072.8884,
+          "median": 1957.1266,
+          "min": 1794.9926,
+          "samples": [
+            2072.8884,
+            1957.1266,
+            1794.9926
+          ],
+          "spread_pct": 14.199173420871178,
+          "unit": "us"
+        },
+        "wait_gpu_p50_us": {
+          "better": "lower",
+          "max": 2034.3,
+          "median": 1920.6,
+          "min": 1729.9,
+          "samples": [
+            2034.3,
+            1920.6,
+            1729.9
+          ],
+          "spread_pct": 15.84921378735811,
+          "unit": "us"
+        },
+        "wait_gpu_p99_us": {
+          "better": "lower",
+          "max": 4025.8,
+          "median": 3827.2,
+          "min": 3713.1,
+          "samples": [
+            3827.2,
+            3713.1,
+            4025.8
+          ],
+          "spread_pct": 8.17046404682275,
+          "unit": "us"
+        }
+      }
+    },
+    {
+      "name": "rt_readback/never",
+      "params": {
+        "frames": 500,
+        "policy": "never",
+        "read_bytes": 65536,
+        "rt_bytes": 8388608
+      },
+      "summary": {
+        "cpu_readback_max_us": {
+          "better": "info",
+          "max": 297.9,
+          "median": 149.3,
+          "min": 99.5,
+          "samples": [
+            99.5,
+            149.3,
+            297.9
+          ],
+          "spread_pct": 132.88680509042194,
+          "unit": "us"
+        },
+        "cpu_readback_mean_us": {
+          "better": "lower",
+          "max": 7.477399999999999,
+          "median": 6.9516,
+          "min": 6.668399999999999,
+          "samples": [
+            6.9516,
+            6.668399999999999,
+            7.477399999999999
+          ],
+          "spread_pct": 11.637608608090225,
+          "unit": "us"
+        },
+        "cpu_readback_p50_us": {
+          "better": "lower",
+          "max": 4.9,
+          "median": 4.7,
+          "min": 4.2,
+          "samples": [
+            4.2,
+            4.7,
+            4.9
+          ],
+          "spread_pct": 14.893617021276597,
+          "unit": "us"
+        },
+        "cpu_readback_p99_us": {
+          "better": "lower",
+          "max": 38.7,
+          "median": 34.8,
+          "min": 29.1,
+          "samples": [
+            38.7,
+            34.8,
+            29.1
+          ],
+          "spread_pct": 27.58620689655173,
+          "unit": "us"
+        },
+        "fps": {
+          "better": "higher",
+          "max": 2364.655401133048,
+          "median": 2316.197026836848,
+          "min": 2217.392249149741,
+          "samples": [
+            2217.392249149741,
+            2364.655401133048,
+            2316.197026836848
+          ],
+          "spread_pct": 6.357971721620739,
+          "unit": "frames/s"
+        },
+        "frame_max_us": {
+          "better": "info",
+          "max": 1704.0,
+          "median": 1578.5,
+          "min": 1188.7,
+          "samples": [
+            1578.5,
+            1704.0,
+            1188.7
+          ],
+          "spread_pct": 32.644916059550205,
+          "unit": "us"
+        },
+        "frame_mean_us": {
+          "better": "lower",
+          "max": 450.6208,
+          "median": 431.424,
+          "min": 422.56140000000005,
+          "samples": [
+            450.6208,
+            422.56140000000005,
+            431.424
+          ],
+          "spread_pct": 6.503903352618289,
+          "unit": "us"
+        },
+        "frame_p50_us": {
+          "better": "lower",
+          "max": 422.3,
+          "median": 390.8,
+          "min": 382.0,
+          "samples": [
+            422.3,
+            382.0,
+            390.8
+          ],
+          "spread_pct": 10.312180143295805,
+          "unit": "us"
+        },
+        "frame_p99_us": {
+          "better": "lower",
+          "max": 1021.8,
+          "median": 996.9,
+          "min": 913.1,
+          "samples": [
+            1021.8,
+            913.1,
+            996.9
+          ],
+          "spread_pct": 10.903801785535153,
+          "unit": "us"
+        },
+        "gpu.batches_per_frame": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "gpu.busy_us_per_frame": {
+          "better": "info",
+          "max": 447.2772,
+          "median": 427.98040000000003,
+          "min": 418.986,
+          "samples": [
+            447.2772,
+            418.986,
+            427.98040000000003
+          ],
+          "spread_pct": 6.610396177021191,
+          "unit": "us/frame"
+        },
+        "lib.barrier": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.barriers": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.cpu_wait_readback": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_resolver": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.cpu_wait_unsubmitted": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.download": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.drain": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.drains": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.eager_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.gpu_write_acquires": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.lazy_readbacks": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_discarded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.pages_uploaded": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_flushes": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.staging_wait": {
+          "better": "lower",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "us/frame"
+        },
+        "lib.stale_readback_pages": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.submits": {
+          "better": "info",
+          "max": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "samples": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "lib.upload": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "KiB/frame"
+        },
+        "lib.upload_regions": {
+          "better": "info",
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "samples": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_pct": 0.0,
+          "unit": "/frame"
+        },
+        "wait_gpu_max_us": {
+          "better": "info",
+          "max": 1669.0,
+          "median": 1496.0,
+          "min": 1165.5,
+          "samples": [
+            1496.0,
+            1669.0,
+            1165.5
+          ],
+          "spread_pct": 33.656417112299465,
+          "unit": "us"
+        },
+        "wait_gpu_mean_us": {
+          "better": "lower",
+          "max": 429.9268,
+          "median": 410.4688,
+          "min": 402.283,
+          "samples": [
+            429.9268,
+            402.283,
+            410.4688
+          ],
+          "spread_pct": 6.734689701141719,
+          "unit": "us"
+        },
+        "wait_gpu_p50_us": {
+          "better": "lower",
+          "max": 402.3,
+          "median": 369.6,
+          "min": 364.0,
+          "samples": [
+            402.3,
+            364.0,
+            369.6
+          ],
+          "spread_pct": 10.362554112554115,
+          "unit": "us"
+        },
+        "wait_gpu_p99_us": {
+          "better": "lower",
+          "max": 962.3,
+          "median": 954.8,
+          "min": 889.9,
+          "samples": [
+            954.8,
+            889.9,
+            962.3
+          ],
+          "spread_pct": 7.582739840804355,
+          "unit": "us"
+        }
+      }
+    }
+  ],
+  "schema": 1
+}

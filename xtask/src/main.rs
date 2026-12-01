@@ -121,6 +121,17 @@ fn compare(args: &[String]) -> bool {
             r["git"]["commit"], r["git"]["dirty"], r["config"]["mark_mode"], r["config"]["runs"], r["config"]["quick"]
         );
     }
+    for key in ["quick", "mark_mode", "copy_method", "upload_gap_pages", "guest_bytes", "build"] {
+        if ra["config"][key] != rb["config"][key] {
+            eprintln!(
+                "WARNING: config.{key} differs ({} vs {}) - results are not comparable",
+                ra["config"][key], rb["config"][key]
+            );
+        }
+    }
+    if ra["host"] != rb["host"] {
+        eprintln!("WARNING: different hosts - results are not comparable");
+    }
     let index = |r: &Value| -> HashMap<String, Value> {
         r["scenarios"]
             .as_array()
