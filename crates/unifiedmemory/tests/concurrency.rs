@@ -117,6 +117,12 @@ fn readback_races_rewrite() {
             let mut last = 0u64;
             let mut reads = 0u64;
             while !stop.load(Ordering::Relaxed) {
+                // poll() publishes eager readbacks into RAM; doing it here keeps every RAM write
+                // on this thread, so a torn page can only come from a library bug (a GPU-thread
+                // poll racing this copy would be a legitimate unsynchronised guest race).
+                if reads % 5 == 0 {
+                    um.poll();
+                }
                 um.read(0, &mut buf);
                 // Each GPU write fills the whole range with one value; a page must never mix
                 // values of different writes, and values never go backwards.
@@ -149,7 +155,6 @@ fn readback_races_rewrite() {
             um.device().wait(v);
         }
         if k % 7 == 0 {
-            um.poll();
             std::thread::sleep(Duration::from_micros(20));
         }
     }
