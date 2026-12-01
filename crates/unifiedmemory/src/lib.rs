@@ -132,8 +132,9 @@ pub(crate) struct ClusterState {
     /// masks disjoint. Per-page tracking matters: a readback of page A must not wait for an
     /// unsubmitted batch that only writes page B.
     pub writers: Vec<(u64, Arc<SubmitToken>)>,
-    /// A thread is reading back pages of this cluster (others wait on `cv`).
-    pub resolving: bool,
+    /// Pages a thread is currently reading back (others needing them wait on `cv`).
+    /// Per page, not per cluster: a resolver must never block an unrelated page.
+    pub resolving: u64,
     /// Pending eager readbacks covering pages of this cluster.
     pub eager: Vec<Arc<EagerReadback>>,
 }
@@ -154,6 +155,14 @@ impl ClusterState {
             *m &= !mask;
         }
         self.writers.retain(|(m, _)| *m != 0);
+    }
+
+    /// Writer token of `mask` that is not yet submitted, if any.
+    pub fn pending_writer_of(&self, mask: u64) -> Option<Arc<SubmitToken>> {
+        self.writers
+            .iter()
+            .find(|(m, t)| m & mask != 0 && t.peek() == crate::token::TokenState::Pending)
+            .map(|(_, t)| t.clone())
     }
 
     /// Writer tokens covering any page of `mask`.
@@ -220,7 +229,7 @@ impl<D: Device> UnifiedMemory<D> {
         }
         let clusters = (0..geo.num_clusters())
             .map(|_| Cluster {
-                state: Mutex::new(ClusterState { writers: Vec::new(), resolving: false, eager: Vec::new() }),
+                state: Mutex::new(ClusterState { writers: Vec::new(), resolving: 0, eager: Vec::new() }),
                 cv: Condvar::new(),
             })
             .collect();

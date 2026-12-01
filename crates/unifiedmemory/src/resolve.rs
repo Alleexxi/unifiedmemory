@@ -56,6 +56,17 @@ impl Drop for EagerReadback {
     }
 }
 
+/// Bits of cluster `wi` that fall in page range `[first, last)`.
+fn cluster_mask(wi: usize, first: usize, last: usize) -> u64 {
+    let lo = first.max(wi * 64);
+    let hi = last.min(wi * 64 + 64);
+    if lo >= hi {
+        return 0;
+    }
+    let n = hi - lo;
+    (if n == 64 { u64::MAX } else { (1u64 << n) - 1 }) << (lo - wi * 64)
+}
+
 impl<D: Device> UnifiedMemory<D> {
     /// Makes `[addr, addr+len)` CPU-accessible: GPU-owned pages are read back (or picked up
     /// from a completed eager readback). Cheap when nothing in the range is GPU-owned.
@@ -88,10 +99,19 @@ impl<D: Device> UnifiedMemory<D> {
             if owned == 0 {
                 return;
             }
-            if st.resolving {
+            if st.resolving & owned != 0 {
                 let t0 = Instant::now();
                 c.cv.wait(&mut st);
                 add(&self.stats.cpu_wait_resolver_ns, t0.elapsed().as_nanos() as u64);
+                continue;
+            }
+            // Wait for unsubmitted writers *before* claiming anything: a claimed page blocks
+            // other threads, and the submitting thread may be one of them (deadlock).
+            if let Some(w) = st.pending_writer_of(owned) {
+                drop(st);
+                let t0 = Instant::now();
+                w.wait_submitted();
+                add(&self.stats.cpu_wait_unsubmitted_ns, t0.elapsed().as_nanos() as u64);
                 continue;
             }
             st.eager.retain(|e| !e.applied.load(Ordering::Acquire));
@@ -101,39 +121,31 @@ impl<D: Device> UnifiedMemory<D> {
             if eager_bits != 0 {
                 let lo = wi * 64 + eager_bits.trailing_zeros() as usize;
                 if let Some(e) = st.eager.iter().find(|e| e.first <= lo && lo < e.last).cloned() {
-                    st.resolving = true;
+                    let claim = owned & cluster_mask(wi, e.first, e.last);
+                    st.resolving |= claim;
                     drop(st);
                     let t0 = Instant::now();
+                    // Writers of `owned` are all submitted (checked above), so this never blocks.
                     if let Some(v) = e.token.wait_submitted() {
                         self.device.wait(v);
                         self.apply_eager(&e);
                     }
                     add(&self.stats.cpu_wait_readback_ns, t0.elapsed().as_nanos() as u64);
                     let mut st = c.state.lock();
-                    st.resolving = false;
+                    st.resolving &= !claim;
                     st.eager.retain(|x| !Arc::ptr_eq(x, &e));
                     c.cv.notify_all();
                     continue;
                 }
             }
 
-            // 2. Lazy readback of the owned pages in range.
-            let writers = st.writers_of(owned);
-            debug_assert!(!writers.is_empty(), "GPU-owned page without a writer token");
+            // 2. Lazy readback of the owned pages in range. All their writers are submitted and
+            // the queue is in order, so a download submitted now executes after them.
+            debug_assert!(!st.writers_of(owned).is_empty(), "GPU-owned page without a writer token");
             let mut snap = Vec::with_capacity(owned.count_ones() as usize);
             for_each_bit(wi, owned, |p| snap.push((p, self.gens[p].load(Ordering::Acquire))));
-            st.resolving = true;
+            st.resolving |= owned;
             drop(st);
-
-            let t0 = Instant::now();
-            // The queue is in order: once the writer is submitted, a download submitted now
-            // executes after it.
-            for w in &writers {
-                if w.peek() == TokenState::Pending {
-                    w.wait_submitted();
-                }
-            }
-            add(&self.stats.cpu_wait_unsubmitted_ns, t0.elapsed().as_nanos() as u64);
             let t1 = Instant::now();
             let mut rb = RunBuilder::new(0);
             rb.push_word(wi, owned, |_, _| false);
@@ -167,7 +179,7 @@ impl<D: Device> UnifiedMemory<D> {
                 }
             }
             self.publish_cpu_visible(&mut st, wi, published);
-            st.resolving = false;
+            st.resolving &= !owned;
             c.cv.notify_all();
             drop(st);
             self.device.free_readback(id);

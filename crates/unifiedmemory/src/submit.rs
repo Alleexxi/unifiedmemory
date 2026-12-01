@@ -96,8 +96,13 @@ impl SubmitShared {
 ///
 /// Call order per submission: any number of `acquire_gpu_read` / `acquire_gpu_write` /
 /// `record`, then `submit`. Uploads always execute before the recorded work; eager readbacks
-/// after it. Dropping a context without `submit` still submits everything acquired/recorded:
-/// an acquisition is a commitment (pages acquired for writing are GPU-owned regardless).
+/// after it.
+///
+/// Dropping a context without `submit`:
+/// * if work was recorded, everything is submitted (the work may write what was acquired);
+/// * if no work was recorded (e.g. the emulator skipped a draw), GPU write acquisitions are
+///   rolled back — pages return to CPU ownership, discarded CPU-dirty data is re-marked dirty —
+///   and only the uploads are submitted.
 pub struct SubmitContext<'a, D: Device> {
     um: &'a UnifiedMemory<D>,
     shared: MutexGuard<'a, SubmitShared>,
@@ -105,6 +110,11 @@ pub struct SubmitContext<'a, D: Device> {
     token: Arc<SubmitToken>,
     eager_ranges: Vec<(usize, usize)>,
     runs: Vec<PageRun>,
+    work_recorded: bool,
+    /// Per cluster word: pages this context made GPU-owned that were not GPU-owned before.
+    rollback_owned: Vec<(usize, u64)>,
+    /// Per cluster word: `(dirty bits discarded by FullOverwrite, pages newly marked mirrored)`.
+    rollback_discard: Vec<(usize, u64, u64)>,
 }
 
 /// Where an acquired range lives on the GPU. The mirror is canonical: mirror offset == guest
@@ -124,6 +134,9 @@ impl<'a, D: Device> SubmitContext<'a, D> {
             token: Arc::new(SubmitToken::new()),
             eager_ranges: Vec::new(),
             runs: Vec::new(),
+            work_recorded: false,
+            rollback_owned: Vec::new(),
+            rollback_discard: Vec::new(),
         }
     }
 
@@ -167,6 +180,12 @@ impl<'a, D: Device> SubmitContext<'a, D> {
             for_each_bit(wi, m, |p| {
                 um.gens[p].fetch_add(1, Ordering::AcqRel);
             });
+            if readback != Readback::Never {
+                let newly = m & !um.gpu_owned.load_word(wi);
+                if newly != 0 {
+                    self.rollback_owned.push((wi, newly));
+                }
+            }
             match readback {
                 Readback::Lazy => {
                     um.gpu_owned.or_word(wi, m);
@@ -206,6 +225,7 @@ impl<'a, D: Device> SubmitContext<'a, D> {
 
     /// Records the emulator's GPU work (executes after this submission's uploads).
     pub fn record(&mut self, work: D::Work) {
+        self.work_recorded = true;
         self.batch.work.push(work);
     }
 
@@ -320,8 +340,38 @@ impl<'a, D: Device> SubmitContext<'a, D> {
             let owned = um.gpu_owned.load_word(wi) & m;
             let claimed = um.dirty.claim_word(wi, m & !owned);
             add(&um.stats.pages_discarded, claimed.count_ones() as u64);
+            let newly_mirrored = m & !um.mirrored.load_word(wi);
             um.mirrored.or_word(wi, m);
+            if claimed | newly_mirrored != 0 {
+                self.rollback_discard.push((wi, claimed, newly_mirrored));
+            }
         }
+    }
+
+    /// Undo GPU write acquisitions of a context that is dropped without recorded work.
+    fn rollback_writes(&mut self) {
+        let um = self.um;
+        for (wi, newly) in std::mem::take(&mut self.rollback_owned) {
+            let mut st = um.clusters[wi].state.lock();
+            // Only pages whose writer is still this context (no later acquisition in it changed
+            // that) — the GPU never wrote them, so RAM is authoritative again.
+            let mine = st.writers.iter().filter(|(_, t)| Arc::ptr_eq(t, &self.token)).fold(0, |a, (m, _)| a | m);
+            let back = newly & mine;
+            st.clear_writer(back);
+            um.gpu_owned.andnot_word(wi, back);
+            um.eager.andnot_word(wi, back);
+            for_each_bit(wi, back, |p| {
+                um.gens[p].fetch_add(1, Ordering::AcqRel);
+            });
+            um.clusters[wi].cv.notify_all();
+        }
+        for (wi, discarded, newly_mirrored) in std::mem::take(&mut self.rollback_discard) {
+            let _st = um.clusters[wi].state.lock();
+            // The mirror never received these bytes: re-upload on the next GPU access.
+            um.dirty.restore(wi, discarded);
+            um.mirrored.andnot_word(wi, newly_mirrored & !discarded);
+        }
+        self.eager_ranges.clear();
     }
 
     fn alloc_staging(&mut self, len: u64) -> usize {
@@ -350,10 +400,13 @@ impl<'a, D: Device> SubmitContext<'a, D> {
 
 impl<D: Device> Drop for SubmitContext<'_, D> {
     fn drop(&mut self) {
-        if self.token.peek() == TokenState::Pending
-            && (!self.batch.is_empty() || !self.eager_ranges.is_empty() || Arc::strong_count(&self.token) > 1)
-        {
-            // Acquisitions are commitments; submit them without the unrecorded work.
+        if self.token.peek() != TokenState::Pending {
+            return;
+        }
+        if !self.work_recorded {
+            self.rollback_writes();
+        }
+        if !self.batch.is_empty() || !self.eager_ranges.is_empty() || Arc::strong_count(&self.token) > 1 {
             self.submit_inner();
         }
     }

@@ -323,3 +323,41 @@ fn cpu_access_to_own_unsubmitted_gpu_write_panics() {
     let mut out = [0u8; 8];
     um.read(0, &mut out);
 }
+
+#[test]
+fn abandoned_full_overwrite_keeps_cpu_data() {
+    // The emulator acquires a full overwrite, then skips the draw (drops the context without
+    // recording work). The CPU's dirty bytes must survive, on the CPU and the GPU side.
+    let um = UnifiedMemory::new(Config::new(GUEST), MockDevice::new(MockConfig::manual(GUEST))).unwrap();
+    um.write(0, &vec![7; 2 * PAGE as usize]);
+    {
+        let mut ctx = um.begin_submit();
+        ctx.acquire_gpu_write(0, 2 * PAGE, WriteKind::FullOverwrite, Readback::Lazy);
+        ctx.acquire_gpu_write(4 * PAGE, PAGE, WriteKind::FullOverwrite, Readback::Eager);
+    }
+    assert!(!um.needs_acquire(0, 5 * PAGE), "rolled back to CPU ownership");
+    let mut out = vec![0u8; 2 * PAGE as usize];
+    um.read(0, &mut out);
+    assert!(out.iter().all(|&b| b == 7));
+    let cap: Capture = Default::default();
+    let mut ctx = um.begin_submit();
+    ctx.acquire_gpu_read(0, 2 * PAGE);
+    ctx.record(gpu_read_work(0, 2 * PAGE, cap.clone()));
+    let v = ctx.submit();
+    um.device().wait(v);
+    assert!(cap.lock().as_ref().unwrap().iter().all(|&b| b == 7), "GPU must see the CPU data");
+}
+
+#[test]
+fn oracle_minimum_staging_ring() {
+    // staging == 2 * max_copy_bytes: constant wraparound and early flushes.
+    let mut runner = proptest::test_runner::TestRunner::new(ProptestConfig { cases: 200, ..ProptestConfig::default() });
+    runner
+        .run(&prop::collection::vec(op(), 1..50), |ops| {
+            run(ops, |c, m| {
+                c.max_copy_bytes = 8 * 1024;
+                m.staging_size = 16 * 1024;
+            })
+        })
+        .unwrap();
+}

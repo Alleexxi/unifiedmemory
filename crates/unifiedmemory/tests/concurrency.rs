@@ -174,3 +174,41 @@ fn readback_races_rewrite() {
         s.lazy_readbacks, s.stale_readback_pages, s.eager_pages
     );
 }
+
+/// Resolver of page A (waiting for the GPU thread's open context) must not block the GPU
+/// thread's own readback of page B in the same cluster.
+#[test]
+fn resolver_does_not_block_unrelated_page_in_cluster() {
+    use std::sync::mpsc;
+    const GUEST: u64 = 64 * PAGE;
+    let um = Arc::new(UnifiedMemory::new(Config::new(GUEST), device(GUEST)).unwrap());
+    // Page 1: GPU-written by a submitted batch.
+    let mut ctx = um.begin_submit();
+    ctx.acquire_gpu_write(PAGE, 8, WriteKind::Partial, Readback::Lazy);
+    ctx.record(Box::new(|g: &mut MockGpu<'_>| g.write(PAGE, &[1; 8])));
+    ctx.submit();
+    let (done_tx, done_rx) = mpsc::channel();
+    let um2 = um.clone();
+    // GPU thread: opens a context acquiring page 0, then (after the reader is parked on page 0)
+    // reads page 1, then submits.
+    let gpu = std::thread::spawn(move || {
+        let mut open = um2.begin_submit();
+        open.acquire_gpu_write(0, 8, WriteKind::Partial, Readback::Lazy);
+        open.record(Box::new(|g: &mut MockGpu<'_>| g.write(0, &[2; 8])));
+        let um3 = um2.clone();
+        let reader = std::thread::spawn(move || {
+            let mut b = [0u8; 8];
+            um3.read(0, &mut b);
+            b
+        });
+        std::thread::sleep(Duration::from_millis(50)); // let the reader park on page 0
+        let mut b = [0u8; 8];
+        um2.read(PAGE, &mut b);
+        open.submit();
+        done_tx.send((b, reader.join().unwrap())).unwrap();
+    });
+    let (b1, b0) = done_rx.recv_timeout(Duration::from_secs(10)).expect("deadlock: resolver blocked unrelated page");
+    gpu.join().unwrap();
+    assert_eq!(b1, [1; 8]);
+    assert_eq!(b0, [2; 8]);
+}
